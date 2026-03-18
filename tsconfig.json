@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@repo/db": ["packages/db/index.js"],
+      "@prismaClient": ["packages/db/index"],
+      "@prismaClient/*": ["packages/db/*"]
+    }
+  }
+}
