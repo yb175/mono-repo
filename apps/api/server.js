@@ -1,5 +1,5 @@
+import "@repo/env";  // MUST be first, before all other imports
 import express from "express";
-import "dotenv/config";
 import { prisma } from "@repo/db"
 const app = express();
 app.use(express.json());

@@ -1,16 +1,23 @@
 {
   "name": "@repo/db",
   "version": "1.0.0",
-  "description": "",
+  "description": "Shared Prisma database client for the monorepo",
   "private": true,
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": {
+      "import": "./index.ts",
+      "require": "./index.js",
+      "types": "./index.ts"
+    },
+    "./generated": "./generated/prisma/client.js"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "prisma migrate dev",
+    "studio": "prisma studio"
+  },
   "devDependencies": {
     "@types/node": "^25.5.0",
     "@types/pg": "^8.18.0",
@@ -21,7 +28,7 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.5.0",
     "@prisma/client": "^7.5.0",
-    "dotenv": "^17.3.1",
+    "@repo/env": "workspace:*",
     "pg": "^8.20.0"
   }
 }
