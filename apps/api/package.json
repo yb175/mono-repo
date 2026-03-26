@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@repo/db": "workspace:*",
+    "@repo/env": "workspace:*",
     "express": "^5.2.1"
   },
   "devDependencies": {

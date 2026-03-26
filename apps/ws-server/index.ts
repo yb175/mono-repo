@@ -1,17 +1,6 @@
-import { config } from "dotenv";
-import { fileURLToPath } from "url";
-import { dirname, resolve } from "path";
-
-// Load env from repo root regardless of CWD; safe for all platforms
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-config({ path: resolve(__dirname, "../../.env") });
+import "@repo/env";  // MUST be first, before all other imports
 import { WebSocketServer } from "ws";
-console.log("Environment variables loaded:", {
-    DATABASE_URL: process.env.DATABASE_URL ? "Loaded" : "Missing",
-});
-// Import prisma after env is loaded to avoid missing DATABASE_URL
-const { prisma } = await import("@repo/db");
+import { prisma } from "@repo/db";
 
 const server = new WebSocketServer({
   port: 8080,
